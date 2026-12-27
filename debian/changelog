@@ -1,0 +1,5 @@
+avaota-a1-monitor (1.0.0) unstable; urgency=medium
+
+  * Initial package for the Avaota A1 onboard SPI panel.
+
+ -- chainsx <i@chainsx.cn>  Mon, 28 Dec 2026 00:40:00 +0800

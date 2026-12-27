@@ -1,0 +1,15 @@
+Source: avaota-a1-monitor
+Section: utils
+Priority: optional
+Maintainer: chainsx <i@chainsx.cn>
+Build-Depends: debhelper-compat (= 13), python3-pil:native (>= 9.1), fonts-dejavu-core
+Standards-Version: 4.7.0
+Rules-Requires-Root: no
+
+Package: avaota-a1-monitor
+Architecture: linux-any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: live system dashboard for the Avaota A1 onboard SPI display
+ Displays CPU load, temperature, memory, disk, IPv4 address, network rates
+ and optional LT6911C input status on the 240 by 135 pixel ST7789V3 panel.
+ The service verifies the panel identity and pixel layout before drawing.

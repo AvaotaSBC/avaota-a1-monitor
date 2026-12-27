@@ -1,0 +1,32 @@
+[Unit]
+Description=Avaota A1 onboard SPI system monitor
+Documentation=man:avaota-a1-monitor(1)
+After=systemd-udev-trigger.service
+
+[Service]
+ExecStart=/usr/bin/avaota-a1-monitor
+Restart=on-failure
+RestartSec=5s
+DynamicUser=yes
+SupplementaryGroups=video
+Nice=10
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+DevicePolicy=closed
+DeviceAllow=char-fb rw
+RestrictAddressFamilies=AF_NETLINK
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+MemoryDenyWriteExecute=yes
+LockPersonality=yes
+
+[Install]
+WantedBy=multi-user.target

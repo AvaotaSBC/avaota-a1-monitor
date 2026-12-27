@@ -1,0 +1,43 @@
+.TH AVAOTA-A1-MONITOR 1 "December 2026" "Avaota A1 Monitor"
+.SH NAME
+avaota-a1-monitor \- show live system metrics on the Avaota A1 SPI screen
+.SH SYNOPSIS
+.B avaota-a1-monitor
+.RB [ \-\-check ]
+.SH DESCRIPTION
+The monitor looks for a 240 by 135 pixel RGB565 framebuffer bound to the
+Avaota A1 SPI panel driver.
+It updates the screen once per second.
+If the panel is absent or busy, the monitor retries after five seconds.
+The Debian package runs it as a systemd service.
+.PP
+The screen shows the IPv4 address and local time, CPU load over the last
+50 seconds, the highest CPU temperature, RAM and root filesystem usage,
+and receive and transmit rates in bytes per second.
+The CPU graph shows its current vertical range.
+.PP
+An LT6911C receiver with the vendor signal_debug attribute adds the input
+resolution and a status dot.
+Green means streaming, amber means locked but idle and red means no input.
+On other systems this area shows uptime.
+.SH OPTIONS
+.TP
+.B \-\-check
+Verify the panel identity and pixel format once, without writing to the
+framebuffer.
+Return zero on success or one if no accessible panel matches.
+.SH SIGNALS
+.B SIGTERM
+and
+.B SIGINT
+stop updates and restore the saved screen if it still contains the last
+frame written by the monitor.
+.SH FILES
+.TP
+.I /sys/class/graphics/fb*
+Panel identification and device numbers.
+.TP
+.I /dev/fb*
+Only the matching SPI framebuffer is used.
+.SH SEE ALSO
+.BR systemctl (1)

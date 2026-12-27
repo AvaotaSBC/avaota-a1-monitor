@@ -1,0 +1,9 @@
+/build/
+/dist/
+/debian/.debhelper/
+/debian/avaota-a1-monitor/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.debhelper
+/debian/*.log
+/debian/*.substvars
